@@ -26,9 +26,22 @@ Python is an interpreted language. It means that the code is compiled JIT into b
 
 ## Applications
 1. Data mining
-2. Deep learning
-3. Web
-4. OS utilities
+1. Deep learning, AI, pattern recognition
+1. Imaging
+1. Web
+1. OS utilities and scripting
+1. Math and science apps
+1. Gaming
+1. Risk analysis
+1. Research
+1. Fast prototyping
+
 
 ## Popularity
-According to TIOBE Python and C are the most used languages in the world. See [Tiobe index](https://www.tiobe.com/tiobe-index/) 
+According to TIOBE Python and C are the most used languages in the world. See [Tiobe index](https://www.tiobe.com/tiobe-index/), [TIOBE Python](https://www.tiobe.com/tiobe-index/python) 
+
+## Availability
+I will not discuss python 2.7 anymore, since it is not supported. The python 3 family is supported by [Python home](https://python.org).
+Python has thousands of available libraries. Many of the libraries are written in C for efficiency (such as NumPy), so the interpreter disadvantage is not noticeable. The python libraries are available by [Python pypi lib repo](https://pypi.org).
+
+
