@@ -1,1 +1,66 @@
-bla
+# Python objects
+In modern python, everything is an object:
+* basic types - Int, Float, String, Complex, Dict, List, Set, Tuple
+* class types - General classes, data classes, abstract classes
+* code types - functions, blocks, statements
+Since everything is an object, the programmer can create on the fly objects and modify them. Including generated code. This technique is used to make class families (called meta classes) that organize and simplify the coding. Almost all popular libraries use this feature.
+
+## Mutable Object 
+Are objects whose content can be changed in runtime, such that
+```python
+x = dict(a=3, b=4)
+x['a']
+>>> 3
+x
+>>> {'a': 3, 'b': 4}
+x['a'] = 'Blueberry'
+x
+>>> {'a': 'Blueberry', 'b': 4}
+```
+
+## Immutable objects
+Sometimes you want to prevent changing the content of an object in runtime (think: constants, configuration items, etc.)
+Objects such as tuples allow this, for example,
+
+```python
+ 
+a = (1, 2, 3, 5,)
+a[3]
+>>> 5
+a[3] = 7777
+Traceback (most recent call last):
+  File "<input>", line 1, in <module>
+TypeError: 'tuple' object does not support item assignment
+```
+
+Mutable objects:
+* List - [obj1, obj2, obj3, ....]
+* Dict - {key1: obj1, key2: obj2, ....]
+* Set - {obj1, obj2, ....}
+
+Immutable objects:
+* Tuple - [obj1, obj2, ....]
+
+Notice, that the objects within any object can be either mutable or immutable, for example:
+
+```python
+s = List()
+s.append([1,2,])
+s.append('Micha')
+s.append(tuple(1, 2))
+s.append(dict(a=1, b=[1,2,])
+s
+[[1,2,],'Micha',(1,2,),{'a':1, b:[1,2,]}]
+```
+As seen here, an object is a mix of a mutable and immutable sub objects, which is fine. For example, if we need to parse an English sentence, some of the elements need to be immutable and some mutable:
+```python
+x = parse('I love you so much')
+x
+>>> ((Subject, (NounPhrase, 'I'),
+      (Verb, 'love')
+       (NounPhrase,  'you')
+       (AdverbPhrase, 'so much')))
+```
+
+ 
+
