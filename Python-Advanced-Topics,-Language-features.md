@@ -63,4 +63,34 @@ x
 ```
 
  
+## Python classes
+
+Python is "almost" OOP. It supports 
+* inheritance
+* multiple inheritance
+* polymorphism
+* meta programming
+* abstract methods
+* interfaces
+
+The problem is 
+* encapsulation.
+Encapsulation needs to guard private members of a class from the visibility and modifiability of the user. Python does not have private members, so encapsulation is volutary. For example:
+
+```python
+class Encap:
+    _private_member: int = 1
+    public_member: int = 3
+
+e = Encap()
+e.public_member
+>>> 3
+e._private_member
+>>> 1
+```
+
+So, both members are accessable in python, thus encapsulation is violated. However, the convetion is maintained that members with a single underscore or a double ('dunder') are private and should not be used externally.
+
+
+ 
 
