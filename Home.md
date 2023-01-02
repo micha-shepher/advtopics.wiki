@@ -35,6 +35,7 @@ Python is an interpreted language. It means that the code is compiled JIT into b
 1. Risk analysis
 1. Research
 1. Fast prototyping
+1. Automated testing and simulation
 
 
 ## Popularity
