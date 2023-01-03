@@ -65,6 +65,8 @@ x
  
 ## Python classes
 
+### Python OOP features
+
 Python is "almost" OOP. It supports 
 * inheritance
 * multiple inheritance
@@ -89,6 +91,59 @@ e._private_member
 >>> 1
 ```
 
+```python
+# Python polymorphism example
+@ABC.abstractclass
+class Organism:
+     def eat():
+         """ get energy for survival """
+         pass
+     def dispose():
+         """ dispose of toxic material """
+         pass
+     def procreate():
+         """ create next generation """
+         pass
+     def breath():
+         """ obtain oxygen for metabolism """
+         pass
+
+class Plant(Organism):
+     def photo_synthesis():
+         """ create sugar by combining light, h2o and co2 """
+
+class Animal(Organism):
+     @property
+     def sex():
+         """ male or female property """
+     def move():
+         """ actively change location """
+
+class Mammal(Animal, Vertebrate):
+     def pregnancy():
+         """ carry offspring in females """
+     def birth():
+         """ emit embryo from womb """
+     def nurse():
+         """ feed young using milk """
+
+class Primate(Mammal):
+     @property
+     def opposing_thumb():
+         """ unique to primates """
+     
+class Human(Primate):
+     @property
+     def think():
+         """ property of humans """
+     def program():
+         """ write some software """
+     def cook():
+         """ use fire to soften food """
+
+
+class 
+      
 So, both members are accessable in python, thus encapsulation is violated. However, the convetion is maintained that members with a single underscore or a double ('dunder') are private and should not be used externally.
 
 
