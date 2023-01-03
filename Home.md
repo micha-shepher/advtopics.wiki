@@ -25,6 +25,7 @@ Python is an interpreted language. It means that the code is compiled JIT into b
 2. Native code is inefficient.
 
 ## Applications
+Python is used for diverse application domains. Every application domain requires specific knowledge of libraries and frameworks. Knowing just python does not help you at all, just like knowing the alphabet does not help you write novels. These are just some of the application domains in which Python is prevalent: 
 1. Data mining
 1. Deep learning, AI, pattern recognition
 1. Imaging
@@ -37,6 +38,17 @@ Python is an interpreted language. It means that the code is compiled JIT into b
 1. Fast prototyping
 1. Automated testing and simulation
 
+The following a table summarizes the popular libraries used in the domains above:
+| domain | lib1 | lib2 | lib3 | lib 4| lib 5 |
+| ---  | --- | --- | --- | --- | --- |
+| `Data mining` | scrapy | sqlalchemy | requests | selenium | Beautiful Soup |
+| `AI` | tensor flow | Keras | PyFlow | Theano| SkiKit-learn |
+| `Imaging` | PIL | PyGal | Matplotlib | OpenCV | SkiKit |
+| `Web` | Django | Flask | FastAPI |||
+| `OS` | subprocess | Celery | os |shutil||
+| `Math` | NumPy | SciPy | Pandas |||
+| `Gaming` | Pygame | kivy ||||
+| `test` | pytest | unittest | tox | selenium | beautifulsoup | robot |
 
 ## Popularity
 According to TIOBE Python and C are the most used languages in the world. See [Tiobe index](https://www.tiobe.com/tiobe-index/), [TIOBE Python](https://www.tiobe.com/tiobe-index/python) 
