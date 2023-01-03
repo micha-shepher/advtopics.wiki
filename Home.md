@@ -51,10 +51,11 @@ The following a table summarizes the popular libraries used in the domains above
 | `test` | pytest | unittest | tox | selenium | beautifulsoup | robot |
 
 All of the libraries mentioned are big and require a lot of study and experimenting. Most of the time spent on learning python is obtaining proficiency in the libraries. To best learn the libraries one should consult
-* youtube
-* pypi 
-* stackoverflow
-* google
+* [youtube](https://youtube.com)
+* [pypi](https://pypi.org)
+* [stackoverflow](https://www.stackoverflow.com/)
+* [google](https://www.google.com/)
+* [W3schools](https://www.w3schools.com/python/)
 
 For example, to master NumPy you would probably need several weeks.
 
