@@ -26,15 +26,15 @@ Python is an interpreted language. It means that the code is compiled JIT into b
 
 ## Applications
 Python is used for diverse application domains. Every application domain requires specific knowledge of libraries and frameworks. Knowing just python does not help you at all, just like knowing the alphabet does not help you write novels. These are just some of the application domains in which Python is prevalent: 
-1. Data mining
-1. Deep learning, AI, pattern recognition
-1. Imaging
-1. Web
-1. OS utilities and scripting
-1. Math and science apps
-1. Gaming
-1. Risk analysis
-1. Research
+1. Data mining - obtaining data from the web for research and business
+1. Deep learning, AI, pattern recognition - For many advanced applications in automation, education and industry
+1. Imaging - For business and science graphics and image processing
+1. Web - For making web applications
+1. OS utilities and scripting - Maintenance and admin applications
+1. Math and science apps - Used extensively in high tech companies, aero, auto and semi.
+1. Gaming - Tutorials, wizards, webapps, social media
+1. Risk analysis - Math models for finance, banks, insurance companies, government
+1. Research - Natural and social sciences, universities, high tech
 1. Fast prototyping
 1. Automated testing and simulation
 
