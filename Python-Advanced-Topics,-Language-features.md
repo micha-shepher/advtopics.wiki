@@ -152,7 +152,7 @@ class Primate(Mammal):
          """ unique to primates """
      def climb():
          """ opposing thumbs makes climbing easy """
-         print ("luv them green tall things!")
+         print ("Luv them green tall things! Everything seems better from my point of view.")
       
      
 class Human(Primate):
@@ -163,6 +163,7 @@ class Human(Primate):
          """ write some software """
      def cook():
          """ use fire to soften food """
+         print("Contemplating a big mac, or maybe pizza????")
 
 ```
 
