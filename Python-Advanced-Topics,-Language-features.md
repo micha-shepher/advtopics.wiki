@@ -93,13 +93,14 @@ e._private_member
        
 So, both members are accessable in python, thus encapsulation is violated. However, the convetion is maintained that members with a single underscore or a double ('dunder') are private and should not be used externally.
 
+### Polymorphism example
 
 ```python
 # Python polymorphism example
 from ABC import abstractclass
 class Organism(ABC):
      @abstractmethod
-     def eat():
+     def eat(*args, **kwargs):
          """ get energy for survival, abstract method, must be overridden """
          pass
      @abstractmethod
@@ -119,6 +120,8 @@ class Plant(Organism):
      """ A plant is an organism that performs photosynthesis"""
      def photo_synthesis():
          """ create sugar by combining light, h2o and co2 """
+         print("I make sugar to build cellulose for growth, and tempt animals to spread my seeds."
+               "I also contribute free oxygen to the atmosphere, you owe me your existence!")
 
 class Animal(Organism):
      """ An animal is an organism who has a gender and can move around """
@@ -130,13 +133,19 @@ class Animal(Organism):
 
 class Carnivor(Animal):
      """A carnivor is an animal that consumes meat """
-     def eat():
-         print("sorry, killing is necessary for my health.")
+     def eat(food="furry thing"):
+         print(f"sorry, killing {food}s is necessary for my health.")
 
 class Herbivor(Animal):
      """a herbivor enjoys munching grass"""
-     def eat():
-         print("don't have to kill nobody, but might need to chew my cud")
+     def eat(food="green shoots"):
+         print(f"don't have to kill no {food}, but might need to chew my cud")
+
+class Vertebrate(Animal):
+     """ a vertebrate is an animal with a spine (except for some people I know)"""
+     @property
+     def spine():
+         """I do have a spine"""
 
 class Mammal(Animal, Vertebrate):
      def pregnancy():
@@ -167,6 +176,19 @@ class Human(Primate):
 
 ```
 
+Exercise:
 
+1. Complete the program 
+2. Test the program by instantiating objects and calling methods, for example:
+```python
+>>> myself = Human(name='Micha', gender='Male')
+>>> myself.program('Python')
+I luv programming OOP using Python!
+>>> myself.is_vertebrate()
+True
+>>> myself.is_plant()
+False
+>>> myself.pregnancy()
+TypeError: Males cannot get pregnant.
  
 
