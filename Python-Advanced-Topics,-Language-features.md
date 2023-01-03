@@ -90,6 +90,9 @@ e.public_member
 e._private_member
 >>> 1
 ```
+       
+So, both members are accessable in python, thus encapsulation is violated. However, the convetion is maintained that members with a single underscore or a double ('dunder') are private and should not be used externally.
+
 
 ```python
 # Python polymorphism example
@@ -141,10 +144,7 @@ class Human(Primate):
      def cook():
          """ use fire to soften food """
 
-
-class 
-      
-So, both members are accessable in python, thus encapsulation is violated. However, the convetion is maintained that members with a single underscore or a double ('dunder') are private and should not be used externally.
+```
 
 
  
