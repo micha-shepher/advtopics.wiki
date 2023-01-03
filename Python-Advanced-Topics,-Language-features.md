@@ -96,31 +96,47 @@ So, both members are accessable in python, thus encapsulation is violated. Howev
 
 ```python
 # Python polymorphism example
-@ABC.abstractclass
-class Organism:
+from ABC import abstractclass
+class Organism(ABC):
+     @abstractmethod
      def eat():
-         """ get energy for survival """
+         """ get energy for survival, abstract method, must be overridden """
          pass
+     @abstractmethod
      def dispose():
          """ dispose of toxic material """
          pass
+     @abstractmethod
      def procreate():
          """ create next generation """
          pass
+     @abstractmethod
      def breath():
-         """ obtain oxygen for metabolism """
+         """ obtain oxygen and emit co2 for metabolism """
          pass
 
 class Plant(Organism):
+     """ A plant is an organism that performs photosynthesis"""
      def photo_synthesis():
          """ create sugar by combining light, h2o and co2 """
 
 class Animal(Organism):
+     """ An animal is an organism who has a gender and can move around """
      @property
      def sex():
          """ male or female property """
      def move():
          """ actively change location """
+
+class Carnivor(Animal):
+     """A carnivor is an animal that consumes meat """
+     def eat():
+         print("sorry, killing is necessary for my health.")
+
+class Herbivor(Animal):
+     """a herbivor enjoys munching grass"""
+     def eat():
+         print("don't have to kill nobody, but might need to chew my cud")
 
 class Mammal(Animal, Vertebrate):
      def pregnancy():
@@ -134,6 +150,10 @@ class Primate(Mammal):
      @property
      def opposing_thumb():
          """ unique to primates """
+     def climb():
+         """ opposing thumbs makes climbing easy """
+         print ("luv them green tall things!")
+      
      
 class Human(Primate):
      @property
