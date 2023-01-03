@@ -50,6 +50,14 @@ The following a table summarizes the popular libraries used in the domains above
 | `Gaming` | Pygame | kivy ||||
 | `test` | pytest | unittest | tox | selenium | beautifulsoup | robot |
 
+All of the libraries mentioned are big and require a lot of study and experimenting. Most of the time spent on learning python is obtaining proficiency in the libraries. To best learn the libraries one should consult
+* youtube
+* pypi 
+* stackoverflow
+* google
+
+For example, to master NumPy you would probably need several weeks.
+
 ## Popularity
 According to TIOBE Python and C are the most used languages in the world. See [Tiobe index](https://www.tiobe.com/tiobe-index/), [TIOBE Python](https://www.tiobe.com/tiobe-index/python) 
 
