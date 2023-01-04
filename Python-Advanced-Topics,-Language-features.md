@@ -101,6 +101,14 @@ Use comprehensions for sets:
 2
 >>> 321 in myset
 False
+```
+
+### Exercise:
+> Create a list of sets using nested comprehension (without for loops). For example
+```python
+>>> myanswer
+[{1}, {2, 3}, {4, 5, 6}]
+```
  
 ## Python classes
 
