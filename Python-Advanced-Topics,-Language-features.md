@@ -61,7 +61,46 @@ x
        (NounPhrase,  'you')
        (AdverbPhrase, 'so much')))
 ```
+### Exercise:
+1. Come up with an example where tuple should be used instead of a list.
+1. Where is a list of lists useful?
+1. Where is a list of different objects useful? (for example ['1', 1, {3, 4}, 'elephant'])
+1. Construct a dictionary using a list of keys and a list of values in a loop.
+1. Remove all duplicates from a given list.
+1. Test if the all values of a dict belong to the same type.
 
+## Comprehensions.
+It is possible to construct a list in the following ways:
+```python
+l = list()
+l = [1, 2, 3, ]
+l = list()
+for i in range(10):
+    l.append(i*i-i)
+```
+Using list comprehensions you can create a list as an expression:
+```python
+>>> [i**2 for i in range(10) if i % 2 == 0]
+[0, 4, 16, 36, 64]
+```
+
+Use comprehensions for dicts:
+```python
+>>> keys = list('Micha')
+>>> values = range(5)
+>>> {k:v for k,v in zip(keys, values)}
+{'M': 0, 'i': 1, 'c': 2, 'h': 3, 'a': 4}
+```
+
+Use comprehensions for sets:
+```python
+>>> mylist = [1, 2, 6]
+>>> hislist = [2, 6, 321, 'adjective']
+>>> myset = {i in mylist if i in hislist}
+>>> len(myset)
+2
+>>> 321 in myset
+False
  
 ## Python classes
 
