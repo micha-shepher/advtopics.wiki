@@ -179,10 +179,11 @@ class Human(Primate):
 
 Exercise:
 
-1. Complete the program
-1.1 Determine which methods should raise NotImplementedError
-1.1 Determine which methods should have the @abstractmethod decorator
-1.1 Determine which methods should call the super() of base classes 
+1.  Complete the program
+    - Determine which methods should raise NotImplementedError
+    - Determine which methods should have the @abstractmethod decorator
+    - Determine which methods should call the super() of base classes
+    - Assign logical print statements to have some testing output. 
 1. Test the program by instantiating objects and calling methods, for example:
 ```python
 >>> myself = Human(name='Micha', gender='Male')
