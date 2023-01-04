@@ -97,24 +97,25 @@ So, both members are accessable in python, thus encapsulation is violated. Howev
 
 ```python
 # Python polymorphism example
-from ABC import abstractclass
+from ABC import abstractmethod
 class Organism(ABC):
      @abstractmethod
-     def eat(*args, **kwargs):
+     def eat(self, *args, **kwargs):
          """ get energy for survival, abstract method, must be overridden """
-         pass
+         raise NotImplementedError
      @abstractmethod
-     def dispose():
+     def dispose(self, *args, **kwargs):
          """ dispose of toxic material """
-         pass
+         raise NotImplementedError
      @abstractmethod
-     def procreate():
+     def procreate(self, *args, **kwargs):
          """ create next generation """
-         pass
+         raise NotImplementedError
+         
      @abstractmethod
-     def breath():
+     def breath(self, *args, **kwargs):
          """ obtain oxygen and emit co2 for metabolism """
-         pass
+         raise NotImplementedError
 
 class Plant(Organism):
      """ A plant is an organism that performs photosynthesis"""
@@ -178,8 +179,11 @@ class Human(Primate):
 
 Exercise:
 
-1. Complete the program 
-2. Test the program by instantiating objects and calling methods, for example:
+1. Complete the program
+1.1 Determine which methods should raise NotImplementedError
+1.1 Determine which methods should have the @abstractmethod decorator
+1.1 Determine which methods should call the super() of base classes 
+1. Test the program by instantiating objects and calling methods, for example:
 ```python
 >>> myself = Human(name='Micha', gender='Male')
 >>> myself.program('Python')
@@ -190,6 +194,15 @@ True
 False
 >>> myself.pregnancy()
 TypeError: Males cannot get pregnant.
+>>> zebra = Herbivor(species='Zebra', sex='Female')
+>>> is_instance(zebra, Herbivor)
+True
+>>> zebra.pregnancy(number=3)
+Really glad to have 3 kids in my belly
+>>> zebra.birth()
+Glad all of them have stripes and they are not pink
+>>> zebra.nurse(who='Dick')
+Dick is drinking now its share. Must eat more grass tomorrow.
 ```
  
 
