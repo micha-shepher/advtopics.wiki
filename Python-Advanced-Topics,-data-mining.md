@@ -49,9 +49,17 @@ class GetGdp:
         with open('/tmp/gdp.html', 'w') as f:
              f.write(table)
         webbrowser.open_with_tab('/tmp/gdp.html')
-
 ```
 
 ## Exercise:
 
-Use the site 
+Use the site [datahub](https://pkgstore.datahub.io/) to 
+1. obtain a copy of the file jdp_json.json, which contains a json for a list of countries and regions according to gdp and year.
+2. adapt the example above and use it to get the json, parse it and retrieve useful information out of it
+3. render the data in the table as an html table of 4 columns:
+   - Country Name
+   - Country Code
+   - Value(gdp $ value)
+   - year
+4. display the result on the default browser.
+
