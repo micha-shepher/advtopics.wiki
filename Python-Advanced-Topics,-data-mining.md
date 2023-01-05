@@ -51,3 +51,7 @@ class GetGdp:
         webbrowser.open_with_tab('/tmp/gdp.html')
 
 ```
+
+## Exercise:
+
+Use the site 
