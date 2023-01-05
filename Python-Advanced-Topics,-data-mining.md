@@ -84,3 +84,13 @@ class GDP:
         for row in table.find_all('td'):
             print(row.text)
 ```
+
+## Exercise
+
+Correct the class GDP so that
+1. It will tabulate the columns of each row
+2. Make a csv file with the contents you got from bs4. The csv file should containb the columns 
+   - Country
+   - Date
+   - Annual GDP
+   - GDP Growth 
