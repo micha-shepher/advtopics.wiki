@@ -63,3 +63,24 @@ Use the site [datahub](https://pkgstore.datahub.io/) to
    - year
 4. display the result on the default browser.
 
+# Beautiful Soup - Searching inside a DOM
+If the data you are seeking is displayed on a page instead of being a downloadable csv file, you can still mine it using the library Beautiful Soup.
+Beautiful Soup parses the page you have downloaded and retrieves useful text data from the page.
+
+For example:
+
+```python
+from bs4 import BeautifulSoup
+import requests
+
+class GDP:
+    def __init__(self)
+        self.url = 'https://countryeconomy/gdp'
+
+    def get_stuff(self):
+        r = requests.get(self.url)
+        soup = BeautifulSoup(r.content, 'html5lib')
+        table = soup.find(attrs={'id':"tbA"})
+        for row in table.find_all('td'):
+            print(row.text)
+```
