@@ -85,3 +85,33 @@ for work in l.split():
 
 print(f"The word 'a' appears {d['a']} times in the sentence.")
 ```
+
+## Types
+
+Types can be very helpful for readability of the code. Python is not strongly typed, so there is no variable declaration. However, sometimes it is helpful to mention the variable types to enhance the readability of the code. Also, document generators such as [Sphinx](https://www.sphinx-doc.org) rely on variable types. For example:
+```python
+
+def my_func(l: list, d: dict, book: Book) -> List[int]:
+    pass
+
+# or
+
+def my_func(l, d, book):
+    pass
+```
+
+Obviously, the style suggested lets the reader know what types are expected of the arguments and what the function return. This is especially useful when trying to debug code written by others, such as legacy code. 
+
+Utilities such as PyCharm, mypy, check the types automatically and warn the programmer when using the wrong type. For example
+
+```python
+def verify(nominator: float, denominator: float) -> bool:
+    if denominator - 0.0 < epsilon:
+        return False
+>>> verify(12.0, 'micha')
+TypeError:
+    .....
+```
+
+What happens if you call verify with string arguments? TypeError is raised. PyCharm and MyPy will warn you if you have some like this in your code.
+
