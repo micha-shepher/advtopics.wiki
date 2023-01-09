@@ -206,4 +206,9 @@ def check_arg1(func: callable) -> callable
         return arg1_checker
 ```
 
+## Exercise
+
+1. Write a wrapper, that logs the names, types and values of each positional argument and each keyword argument
+2. Test your wrapper using at least 3 different functions with three different signatures.
+
    
