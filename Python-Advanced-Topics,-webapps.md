@@ -30,4 +30,22 @@ Explanation of the features:
 6. NoSql - a database management system not relying on relational DB. Examples: MongoDB. 
 7. RestAPI - Automatic way to interface with the server backend code to retrieve data, store data and perform computations on data.
 8. Admin - High level plugin to allow for authentication, DB management and deployment.
+
+For this tutorial I choose Django. The reason is that Django incorporates everything under one roof. With any other framework one must also learn other packages which can be equally daunting. For example, with no builtin ORM one should usually learn SQLAlchemy.
+
+## Django MVC
+
+Django MVC is based on:
+1. M - The model part is implemented by the Django ORM. The following example is a usage of a typical model (see below).
+2. V - The View part is implement by writing one of more templates. Templates are embedded python logic within an HTML file. The example below shows a typical usage.
+3. C - The controller part is an implementation of one or more classes that react to the GET or PUSH http requests of the client and provide  in return:
+   - a context = which is a dictionary containing data to be rendered
+   - a response object = which contains the HTTP response to the request.
+
+## Example Django model
+In this example I show how django defines a simple relational model. The model contains some tables and relations between the tables. These are the business rules:
+1. Every bank has one or more clients
+1. Every bank has one or more branches
+1. Every client has one or more accounts
+ 
  
