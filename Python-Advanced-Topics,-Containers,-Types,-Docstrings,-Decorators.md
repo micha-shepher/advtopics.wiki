@@ -27,11 +27,14 @@ Example:
 ```python
 from collections import namedtuple
 
-laptop = namedtuple('LapTop', 'make', 'price', 'weight')
+LapTop = namedtuple('laptop', 'make', 'price', 'weight')
 
 my_imac = LapTop('Apple', '1000', '1.1')
 
-print(f"my laptop is made by {my_mac.make}")
+print(f"my laptop is made by {my_imac.make}")
+
+>>> my_imac._asdict()["make"] == my_imac.make
+True
 ```
 
 ## Exercise:
@@ -40,3 +43,18 @@ print(f"my laptop is made by {my_mac.make}")
    - using a simple class
    - using a named tuple
 2. what are the differences between these approaches?
+
+## Counter
+Counter is a dict that can count value occurances.
+
+### Exercise:
+Evaluate what the following sniplet does:
+```python
+from collections import Counter
+
+str = "Now is the time for all good men to come to the aid of their country."
+
+c = Counter(str)
+
+print(f"The 3 most common letters are {c.most_common(3)}")
+```
