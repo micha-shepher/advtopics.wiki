@@ -58,3 +58,26 @@ c = Counter(str)
 
 print(f"The 3 most common letters are {c.most_common(3)}")
 ```
+
+## DefaultDict
+
+Consider the following sniplet:
+```python
+d = {}
+l = 'M is a very fine student'
+for word in l.split():
+    if not word in d:
+         d[word] = 0
+    else:
+         d[word] += 1
+```
+
+What is the problem? We need to check whether the key is already in the dictionary before we increment the value. This is awkward. A simpler solution is:
+
+```python
+from collections import DefaultDict
+d = DefaultDict(int)
+l = 'M is a very fine student'
+for work in l.split():
+    d[word] += 1
+```
