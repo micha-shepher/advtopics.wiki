@@ -75,9 +75,13 @@ for word in l.split():
 What is the problem? We need to check whether the key is already in the dictionary before we increment the value. This is awkward. A simpler solution is:
 
 ```python
-from collections import DefaultDict
-d = DefaultDict(int)
-l = 'M is a very fine student'
+from collections import defaultdict
+d = defaultdict(int)
+
+l = 'M is a very fine student. I am glad M is a good pupil.'
+
 for work in l.split():
     d[word] += 1
+
+print(f"The word 'a' appears {d['a']} times in the sentence.")
 ```
