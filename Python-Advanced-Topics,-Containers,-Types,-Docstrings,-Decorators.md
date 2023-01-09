@@ -129,3 +129,59 @@ Explain all the elements in the following sniplet:
 1. What does the directive :param: mean?
 2. What does the directive :return: mean?
 3. What does List[Dict] mean?
+
+# Decorators
+
+Decorators are syntax-candy for function wrappers.
+The purpose of decorators is to minimize boilerplate code and make it more readable and easy to use.
+
+## Example
+
+Assume that we want to check the type of the first argument in a function, and log if it is not correct.
+
+```python
+def typical_def(arg1: List[float] = None, **kwargs) -> bool:
+    """
+    example of boilerplate arg checking
+    :param arg1: First argument is a list of floats
+    :result: True if arg1 complies with the type rules
+    """
+    if not isinstance(arg1, list):
+         logger.error('arg1 is not a list')
+         raise TypeError('arg1 is not a list')
+    for item in arg1:
+         if not isinstance(item, float):
+              logger.error(f'item {item} is not a float')
+              raise TypeError(f'item {item} is not a float')
+    # OK, argument is fine
+    do_something(arg1)
+    return True
+```
+
+As you see, 90% of the code in the sniplet is boilerplate. If we need this check in other functions, we need to call this boilerplate code or include it as is, which is messy. Using a decorator can solve this elegantly:
+
+```python
+@check_validity_arg1
+def nice_def(arg1: List[float], **kwargs) -> bool:
+    """
+    example of boilerplate arg checking
+    :param arg1: First argument is a list of floats
+    :result: True if arg1 complies with the type rules
+    """
+    do_something(arg1)
+    return True
+```
+
+What did we do? we moved the boilerplate code to the decorator, and we can use this decorator for each function that expects a list of floats as first argument. How do we implement this decorator? A decorator is a wrapper function, that does the following:
+1. accepts the decorated function as an argument
+2. runs the boilerplate code
+3. calls the function
+4. returns the wrapper function.
+
+Now we can use the decorator in any function we choose.
+```python
+```
+
+
+
+# 
