@@ -180,7 +180,7 @@ What did we do? we moved the boilerplate code to the decorator, and we can use t
 
 Now we can use the decorator in any function we choose.
 ```python
-```
+
 def check_arg1(func: callable) -> callable
     """
     the decorator calling function
@@ -204,6 +204,6 @@ def check_arg1(func: callable) -> callable
 
         # now, return the wrapper to be used as a wrapper function in the decorator.
         return arg1_checker
-
+```
 
    
