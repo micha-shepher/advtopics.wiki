@@ -115,3 +115,17 @@ TypeError:
 
 What happens if you call verify with string arguments? TypeError is raised. PyCharm and MyPy will warn you if you have some like this in your code.
 
+### Exercise
+Explain all the elements in the following sniplet:
+
+```python
+    def render_gdp_table(self, table: List[Dict]) -> str:
+        """
+        render the json table as an HTML table
+        :param table: json list of dicts with keys 'Country Code', 'Country Name', 'Value', 'Year'
+        :return: html table containing the gdp data
+        """
+```
+1. What does the directive :param: mean?
+2. What does the directive :return: mean?
+3. What does List[Dict] mean?
