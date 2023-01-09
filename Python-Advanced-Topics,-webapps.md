@@ -16,4 +16,18 @@ The following table contains a summary of frequently used python frameworks.
 | Flask | yes | yes | no | no | yes | yes | yes | no | low learning curve |
 | web2py | yes | yes | no | yes | yes | yes | yes | yes | low learning curve | 
 | FastAPI | yes | yes | yes | no | yes | yes | yes | yes | low learning curve |
+
+Explanation of the features:
+1. MVC stands for 
+   - Model = the database model, usually relational db
+   - View = the code responsible for the presentation, usually frontend code
+   - Controller = The code doing the business rules: fetching and saving records, computing values, presenting results, making graphs
+   MVC means that the code is split into three groups, M, V, C. This makes maintenance easier.
+2. WSGI - This is bridge coupling to the web server, such as apache. WSGI is the standard.
+3. ASGI - An async bridge coupling to the web server. Allows advanced features such as web-sockets.
+4. ORM - (object relational model) Pythonian way of modeling tables, fields, indeces, SELECTs, JOINS, etc.
+5. Template - a hybrid language combining python objects with HTML tags.
+6. NoSql - a database management system not relying on relational DB. Examples: MongoDB. 
+7. RestAPI - Automatic way to interface with the server backend code to retrieve data, store data and perform computations on data.
+8. Admin - High level plugin to allow for authentication, DB management and deployment.
  
