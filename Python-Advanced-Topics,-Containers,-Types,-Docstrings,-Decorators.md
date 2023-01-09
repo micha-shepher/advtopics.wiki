@@ -181,7 +181,29 @@ What did we do? we moved the boilerplate code to the decorator, and we can use t
 Now we can use the decorator in any function we choose.
 ```python
 ```
+def check_arg1(func: callable) -> callable
+    """
+    the decorator calling function
+    :param func: The decorated function, given as an argument
+    :return: the wrapper function, to be used as decorator
+    """
+    def arg_checker(arg1: List[float], **kwargs):
+        # first, call the boilerplate junk to test validity of arg1
+        # ....wrapper function begins here....
+        if not isinstance(arg1, list):
+             logger.error('arg1 is not a list')
+             raise TypeError('arg1 is not a list')
+        for item in arg1:
+             if not isinstance(item, float):
+                  logger.error(f'item {item} is not a float')
+                  raise TypeError(f'item {item} is not a float')
+        
+        # now call the decorated function and return its value
+        return func(arg1, **kwargs)
+        # .... wrapper function ends here ....
+
+        # now, return the wrapper to be used as a wrapper function in the decorator.
+        return arg1_checker
 
 
-
-# 
+   
