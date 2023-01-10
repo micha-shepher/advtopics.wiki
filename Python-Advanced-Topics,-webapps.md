@@ -61,6 +61,10 @@ class Bank(models.Model):
     number = models.DecimalField(max_digits=8, decimal_places=0)
     country = models.CharField(max_length=100)
 
+    def __str__(self):
+        return(f'{self.name}, {self.country}')
+
+
 class Branch(models.Model):
     """
     Model definition of a bank branch
@@ -94,5 +98,24 @@ class Account(models.Model):
 
 To achieve this you need to follow the guidelines in [Django tutorial](https://docs.djangoproject.com/en/4.1/intro/) Tutorial 01 and 02.
 
-# Exercise
+## Exercise
 1. Change the model above so that a client may have more than one account in a branch, for example, a paying account and a savings account.
+2. run migrations
+
+## Exercise
+1. open the django shell
+   - python manage.py shell
+2. run the following commands in the shell
+```python
+>>> from banks.models import Client, Bank, Branch, Account
+>>> b = Bank(name='RABO', number=1, country='NL')
+>>> b.save()
+>>> br = Branch(bank=Bank.objects.first(), city='Eindhoven')
+>>> br.save()
+>>> c = Client(branch=Branch.objects.first(), name='(enter your name here)', birthday='1990-01-01')
+>>> c.save()
+>>> a = Account(client=Client.objects.first(), branch=Branch.objects.first(), balance=10000, max_withdrawal=2000, max_debt=2000)
+>>> a.save()
+>>> print(b, br, c, a)
+>>> exit()
+>>> 
