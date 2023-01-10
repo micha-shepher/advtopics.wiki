@@ -86,3 +86,13 @@ class Account(models.Model):
     max_debt = models.DecimalField(max_digits=8, decimal_places=2)
 
 ```
+
+## Exercise
+1. Create a django project called Bank
+2. Create a django app called banks
+3. Run migrations on the models above
+
+To achieve this you need to follow the guidelines in [Django tutorial](https://docs.djangoproject.com/en/4.1/intro/) Tutorial 01 and 02.
+
+# Exercise
+1. Change the model above so that a client may have more than one account in a branch, for example, a paying account and a savings account.
