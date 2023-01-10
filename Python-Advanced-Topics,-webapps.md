@@ -125,8 +125,8 @@ To achieve this you need to follow the guidelines in [Django tutorial](https://d
 1. Write a script populate(), which fills the database with:
    - one additional bank
    - 3 branches per bank
-   - 3 clients per branch
+   - 30 clients per branch
    - one account per client.
 2. Use random.randint to generate sums
 3. Use [Random name generator](http://random-name-generator.info/) to generate names
-4. Use [Random date generator](https://www.randomlists.com/random-date?dup=true&qty=22&date2=2010-01-10&date1=1950-01-10)
+4. Use [Random date generator](https://www.randomlists.com/random-date?dup=true&qty=22&date2=2010-01-10&date1=1950-01-10) to generate birthdays
