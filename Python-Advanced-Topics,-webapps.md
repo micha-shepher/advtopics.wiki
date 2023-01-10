@@ -136,7 +136,7 @@ To achieve this you need to follow the guidelines in [Django tutorial](https://d
 7. Type in shell:
 ```python
 >>> from banks.models import Account
->>> for account in Account.objects:
+>>> for account in Account.objects.all():
         print(account)
 >>> print(f'The number of active accounts is {Account.objects.count()}.')
 ```
