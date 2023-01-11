@@ -204,7 +204,7 @@ for val in Account.objects.filter(balance__lt=0).values("balance", "client__name
 ```
 
 ## Exercise:
-1. Write a script that computes the age group of the wealthiest clients. Your script should group the clients in age groups 0-20, 21-40, 41-60, >60
+1. Write a script that computes the age group of the wealthiest clients. Your script should group the clients in age groups 0-20, 21-40, 41-60, >60. For each group, sum the balances and divide by the number of clients per group.
 2. Send an e-mail to the wealthiest clients, mentioning savings options:
    - Gold = balance > 60,000
    - Silver = balance 50,000 - 60,000
