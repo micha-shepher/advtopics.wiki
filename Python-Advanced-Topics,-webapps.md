@@ -202,6 +202,14 @@ for val in Account.objects.filter(balance__lt=0).values("balance", "client__name
     send_email(f'Dear {cust}, {bankname} does not approve of negative balance.'
                f'your current balance is {balance}')
 ```
+## Exercise:
+1. Open the django shell
+2. type:
+```python
+>>> x = Account.objects.filter(branch__bank__name='ING', client__name__startswith='Fl')
+>>> print(str(x.query))
+```
+3. Explain the output of the select statement.
 
 ## Exercise:
 1. Write a script that computes the age group of the wealthiest clients. Your script should group the clients in age groups 0-20, 21-40, 41-60, >60. For each group, sum the balances and divide by the number of clients per group.
