@@ -140,3 +140,12 @@ To achieve this you need to follow the guidelines in [Django tutorial](https://d
         print(account)
 >>> print(f'The number of active accounts is {Account.objects.count()}.')
 ```
+
+## Django ORM query sets
+
+Django allows SQL queries containing SELECT, JOIN and other keywords without writing any SQL syntax.
+The way Django ORM achieves that is by using query sets. For most python programmers this is much friendlier, since we don't have to incorporate foreign languages into our code.
+
+### Examples Query Sets
+```python
+```
