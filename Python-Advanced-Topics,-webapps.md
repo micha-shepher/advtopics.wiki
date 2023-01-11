@@ -184,6 +184,25 @@ ORM query set syntax uses the __ (dunder) notation for this. For example:
 ```
 
 2. Congratulate all clients whose birthday is next week:
+```python
+import datetime
+
+weeknr = datetime.datetime.today().isocalendar[1] + 1  # next week!
+
+for client in Client.objects.all():
+    if client.birthday.isocalendar()[1] == weeknr:
+        print(f"Congratulations {client.name} on your birthday in {client.birthday.isoformat()}")
+
+```
+
+3. Send a warning for all clients with a negative balance:
+```python
+for val in Account.objects.filter(balance__lt=0).values("balance", "client__name", "branch__bank__name"):
+    balance, cust, bankname = val
+    send_email(f'Dear {cust}, {bankname} does not approve of negative balance.'
+               f'your current balance is {balance}')
+```
+
 
 
 
