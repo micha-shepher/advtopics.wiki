@@ -164,11 +164,27 @@ from banks.models import Bank, Branch, Client, Account
 <QuerySet []>
 ```
 
-But using ORM we can query a JOIN of any models:
+But using ORM we can query a JOIN of any models.
+Make a list of all ING accounts. What we need is a INNER JOIN of the tables Account, Branch and Bank.
+ORM query set syntax uses the __ (dunder) notation for this. For example:
 
 `>>> Account.objects.filter(branch__bank__name='ING')`
 
 `<QuerySet [<Account: 2: ING: Eindhoven: mshepher>, <Account: 2: ING: Geldrop: Frank Porter>, <Account: 2: ING: Geldrop: Darrel Walton>, <Account: 2: ING: Geldrop: Charlie Steele>, <Account: 2: ING: Geldrop: Barbara Watts>, <Account: 2: ING: Geldrop: Della Bass>, <Account: 2: ING: Geldrop: Wilbur Alvarado>, <Account: 2: ING: Geldrop: Darla Valdez>, <Account: 2: ING: Geldrop: Marlene Morris>, <Account: 2: ING: Geldrop: Glenda Dixon>, <Account: 2: ING: Geldrop: Kristi Mcgee>, <Account: 2: ING: Geldrop: Karl Richards>, <Account: 2: ING: Geldrop: Terri Patterson>, <Account: 2: ING: Geldrop: Nelson Castro>, <Account: 2: ING: Geldrop: Janet Klein>, <Account: 2: ING: Geldrop: Ira Alexander>, <Account: 2: ING: Geldrop: Drew Wade>, <Account: 2: ING: Geldrop: Muriel Ferguson>, <Account: 2: ING: Geldrop: Rebecca Mann>, <Account: 2: ING: Geldrop: Tony Burns>, '...(remaining elements truncated)...']>`
 `
+
+### More query set examples:
+1. make a list of names of clients having a negative balance:
+
+```python
+>>> Account.objects.filter(balance__lt=0).values("client__name")
+>>> Account.objects.filter(balance__lt=0).values("balance", "client__name")
+<QuerySet [{'balance': Decimal('-537.00'), 'client__name': 'Darla Valdez'}, {'balance': Decimal('-196.00'), 'client__name': 'Charles Maldonado'}]>
+>>> 
+```
+
+2. Congratulate all clients whose birthday is next week:
+
+
 
 
