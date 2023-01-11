@@ -147,5 +147,26 @@ Django allows SQL queries containing SELECT, JOIN and other keywords without wri
 The way Django ORM achieves that is by using query sets. For most python programmers this is much friendlier, since we don't have to incorporate foreign languages into our code.
 
 ### Examples Query Sets
+
+Query one model:
 ```python
+from banks.models import Bank, Branch, Client, Account
+
+>>> Bank.objects.all()
+<QuerySet [<Bank: 1: RABO>, <Bank: 2: ING>]>
+>>> Bank.objects.first()
+<Bank: 1: RABO>
+>>> Bank.objects.last()
+<Bank: 2: ING>
+>>> Bank.objects.filter(name='RABO')
+<QuerySet [<Bank: 1: RABO>]>
+>>> Bank.objects.filter(name='Chase Manhattan')
+<QuerySet []>
 ```
+
+But using ORM we can query a JOIN of any models:
+```python>>> 
+>>> Account.objects.filter(branch__bank__name='ING')
+<QuerySet [<Account: 2: ING: Eindhoven: mshepher>, <Account: 2: ING: Geldrop: Frank Porter>, <Account: 2: ING: Geldrop: Darrel Walton>, <Account: 2: ING: Geldrop: Charlie Steele>, <Account: 2: ING: Geldrop: Barbara Watts>, <Account: 2: ING: Geldrop: Della Bass>, <Account: 2: ING: Geldrop: Wilbur Alvarado>, <Account: 2: ING: Geldrop: Darla Valdez>, <Account: 2: ING: Geldrop: Marlene Morris>, <Account: 2: ING: Geldrop: Glenda Dixon>, <Account: 2: ING: Geldrop: Kristi Mcgee>, <Account: 2: ING: Geldrop: Karl Richards>, <Account: 2: ING: Geldrop: Terri Patterson>, <Account: 2: ING: Geldrop: Nelson Castro>, <Account: 2: ING: Geldrop: Janet Klein>, <Account: 2: ING: Geldrop: Ira Alexander>, <Account: 2: ING: Geldrop: Drew Wade>, <Account: 2: ING: Geldrop: Muriel Ferguson>, <Account: 2: ING: Geldrop: Rebecca Mann>, <Account: 2: ING: Geldrop: Tony Burns>, '...(remaining elements truncated)...']>
+>>> 
+
