@@ -198,10 +198,20 @@ for client in Client.objects.all():
 3. Send a warning for all clients with a negative balance:
 ```python
 for val in Account.objects.filter(balance__lt=0).values("balance", "client__name", "branch__bank__name"):
-    balance, cust, bankname = val
+    balance, cust, bankname = val.values()
     send_email(f'Dear {cust}, {bankname} does not approve of negative balance.'
                f'your current balance is {balance}')
 ```
+
+## Exercise:
+1. Write a script that computes the age group of the wealthiest clients. Your script should group the clients in age groups 0-20, 21-40, 41-60, >60
+2. Send an e-mail to the wealthiest clients, mentioning savings options:
+   - Gold = balance > 60,000
+   - Silver = balance 50,000 - 60,000
+   - Bronze = balance 35,000 - 50,000
+   - Plastic = balance 5000-35,000.
+3. Notify each branch if they have savings opportunities, with names and balances, like: Branch x, the following clients are candidates to the  Gold savings account: (list of clients)
+
 
 
 
