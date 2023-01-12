@@ -88,3 +88,38 @@ urlpatterns = [
     path('api-auth/', include('rest_framework.urls', namespace='rest_framework')),
 ]
 ```
+
+### Add the file banks/serializers.py
+
+Serializers are necessary to convert database records from an internal representation to JSON streams, and back from JSON to python internal representation. This is necessary, so that API clients can receive data in a conventional way. We use JSON, but XML or YAML formats are also possible.
+
+A serializer inherits most of the information from the Django model, so not a lot of boilerplate code is needed.
+
+Content of the file:
+```python
+from django.contrib.auth.models import User, Group
+from rest_framework import serializers
+
+from banks.models import (Bank, Branch, Client, Account, )
+
+
+class BankSerializer(serializers.ModelSerializer):
+    class Meta:   # class Meta includes all meta information of the serializer
+        model = Bank.  # Original django model of Bank, as coded in banks/models.py.
+        fields = '__all__'  # include all fields of Bank in the api.
+
+class BranchSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Branch
+        fields = '__all__'
+
+class ClientSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Client
+        fields = '__all__'
+
+class AccountSerializer(serializers.ModelSerializer):
+    class Meta:
+        fields = '__all__'
+        model = Account
+```
