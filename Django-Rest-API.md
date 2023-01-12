@@ -25,13 +25,24 @@ ALLOWED_HOSTS = ["*"]
 # Application definition
 
 INSTALLED_APPS = [
-    `'banks.apps.BanksConfig',`
+    'banks.apps.BanksConfig',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    `'rest_framework'`,
+    'rest_framework',
 ]
+
+REST_FRAMEWORK = {
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 10
+}
+
 ```
+
+- The statement ALLOWED_HOSTS allows the application to be deployed anywhere.
+- The INSTALLED_APPS is enhanced with rest_framework and our application, `banks`.
+- The REST_FRAMEWORK dictionary describes the pagination regime of the rest api.
+
