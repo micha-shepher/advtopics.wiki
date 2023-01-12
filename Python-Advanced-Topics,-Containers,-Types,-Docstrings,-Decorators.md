@@ -18,7 +18,7 @@ class Friend:
     facebook:  str
 
 myfriend josh = Friend("Joshua Gold", "06-111-22223", "josh@facebook.com")
-print(f"my friend josh facebook account is {josh.facebook})
+print(f"my friend josh facebook account is {josh.facebook}")
 ```
 
 ## Named Tuple
@@ -37,7 +37,7 @@ print(f"my laptop is made by {my_imac.make}")
 True
 ```
 
-## Exercise:
+## Exercise special containers:
 1. make a Coffee container with the fields "name", "strength", "brewingmethod"
    - using a dataclass
    - using a simple class
@@ -47,7 +47,7 @@ True
 ## Counter
 Counter is a dict that can count value occurances.
 
-### Exercise:
+### Exercise counter:
 Evaluate what the following sniplet does:
 ```python
 from collections import Counter
@@ -115,7 +115,7 @@ TypeError:
 
 What happens if you call verify with string arguments? TypeError is raised. PyCharm and MyPy will warn you if you have some like this in your code.
 
-### Exercise
+### Exercise docstring
 Explain all the elements in the following sniplet:
 
 ```python
@@ -135,7 +135,7 @@ Explain all the elements in the following sniplet:
 Decorators are syntax-candy for function wrappers.
 The purpose of decorators is to minimize boilerplate code and make it more readable and easy to use.
 
-## Example
+## Example decorator
 
 Assume that we want to check the type of the first argument in a function, and log if it is not correct.
 
@@ -206,7 +206,7 @@ def check_arg1(func: callable) -> callable
     return arg1_checker
 ```
 
-## Exercise
+## Exercise decorators
 
 1. Write a wrapper, that logs the names, types and values of each positional argument and each keyword argument
 2. Test your wrapper using at least 3 different functions with three different signatures.
