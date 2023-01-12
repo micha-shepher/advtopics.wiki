@@ -30,7 +30,7 @@ The following rules apply:
 
 In the exercise, you have to 
 1. build the Django ORM database
-2. populate it by scraping the GDP site [Worldometers.info](https://www.worldometers.info/gdp/gdp-by-country/)
+2. populate it by scraping the GDP site [datahub.io](https://datahub.io/core/gdp)
    - write a scraper script using Beautiful Soup and get both GDP per year and population per year for each country.
    - write a populate script to fill the scraped values into your model
 3. Add a rest API to your model and test it manually. Check some of the values against what you see in the original site.
