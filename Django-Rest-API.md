@@ -123,3 +123,78 @@ class AccountSerializer(serializers.ModelSerializer):
         fields = '__all__'
         model = Account
 ```
+
+### Changes to banks/views.py
+
+Now that we have serializers to convert data to and from our banks model, let's define some views so that the user will be able to list, update and add Banks, Branches, Clients and Accounts.
+
+For this we define a ViewSet for each of the models in banks/models.py. A ViewSet combines the functionality necessary to maintain the model: list, add or update any record in our banks model.
+
+A ViewSet has minimally the following members:
+- a queryset - defines which records are selected for changing. Normally, this is objects.all().
+- a serializer class - The one we already defined in banks/serializers.py
+- a permission class list - List of permissions (you can ignore this for this tutorial).
+
+Edit the file banks/views.py and add the following code:
+```pythonfrom django.contrib.auth.models import User, Group
+from rest_framework import viewsets
+from rest_framework import permissions
+
+from .models import Bank, Branch, Client, Account
+from .serializers import (UserSerializer, GroupSerializer, BankSerializer,
+                          AccountSerializer, ClientSerializer, BranchSerializer)
+
+
+class UserViewSet(viewsets.ModelViewSet):
+    """
+    API endpoint that allows users to be viewed or edited.
+    """
+    queryset = User.objects.all().order_by('-date_joined')
+    serializer_class = UserSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+
+class GroupViewSet(viewsets.ModelViewSet):
+    """
+    API endpoint that allows groups to be viewed or edited.
+    """
+    queryset = Group.objects.all()
+    serializer_class = GroupSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+
+class BankViewSet(viewsets.ModelViewSet):
+    """
+    API endpoint that allows banks to be viewed or edited.
+    """
+    queryset = Bank.objects.all()
+    serializer_class = BankSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+class BranchViewSet(viewsets.ModelViewSet):
+    """
+    API endpoint that allows branches to be viewed or edited.
+    """
+    queryset = Branch.objects.all()
+    serializer_class = BranchSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+
+class ClientViewSet(viewsets.ModelViewSet):
+    """
+    API endpoint that allows clients to be viewed or edited.
+    """
+    queryset = Client.objects.all()
+    serializer_class = ClientSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+
+class AccountViewSet(viewsets.ModelViewSet):
+    """
+    API endpoint that allows accounts to be viewed or edited.
+    """
+    queryset = Account.objects.all()
+    serializer_class = AccountSerializer
+    permission_classes = [permissions.IsAuthenticated]
+```
+
