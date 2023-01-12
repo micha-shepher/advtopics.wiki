@@ -226,3 +226,16 @@ Quit the server with CONTROL-C.
 ```
 If you get this warning you can ignore it, as we are not using namespaces in this example.
 This step activated the django test server listening on port 8000 in DEBUG mode. In this mode, every exception will stop the application and provide a very detailed diagnostics of the problem and suggest steps to remedy them.
+
+`in another terminal, while the server is still running...`
+2. type the following commands:
+```
+$ curl --user myname:mypassword http://localhost:8000/banks/
+{"id":1,"name":"RABO","number":"1","country":"NL"}
+
+$ curl --user myname:mypassword http://localhost:8000/branches/
+{"count":6,"next":null,"previous":null,"results":[{"id":1,"city":"Geldrop","bank":1},{"id":2,"city":"Eindhoven","bank":1},{"id":3,"city":"Veldhoven","bank":1},{"id":4,"city":"Eindhoven","bank":2},{"id":5,"city":"Geldrop","bank":2},{"id":6,"city":"Veldhoven","bank":2}]}
+```
+
+repeat the command also for clients and accounts.
+ 
