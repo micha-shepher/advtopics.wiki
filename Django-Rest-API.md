@@ -136,7 +136,8 @@ A ViewSet has minimally the following members:
 - a permission class list - List of permissions (you can ignore this for this tutorial).
 
 Edit the file banks/views.py and add the following code:
-```pythonfrom django.contrib.auth.models import User, Group
+```python
+from django.contrib.auth.models import User, Group
 from rest_framework import viewsets
 from rest_framework import permissions
 
@@ -198,3 +199,30 @@ class AccountViewSet(viewsets.ModelViewSet):
     permission_classes = [permissions.IsAuthenticated]
 ```
 
+## Testing the rest API
+
+We are now ready to test the API.
+
+Follow the steps:
+1. run the test server
+```
+$ python manage.py runserver
+
+(advtopic) michas-air:Bank mshepher$ python manage.py runserver
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified some issues:
+
+WARNINGS:
+?: (urls.W005) URL namespace 'rest_framework' isn't unique. You may not be able to reverse all URLs in this namespace
+
+System check identified 1 issue (0 silenced).
+January 12, 2023 - 13:11:50
+Django version 4.1.5, using settings 'Bank.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.
+
+```
+If you get this warning you can ignore it, as we are not using namespaces in this example.
+This step activated the django test server listening on port 8000 in DEBUG mode. In this mode, every exception will stop the application and provide a very detailed diagnostics of the problem and suggest steps to remedy them.
