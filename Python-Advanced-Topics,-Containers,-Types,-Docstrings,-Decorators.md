@@ -202,8 +202,8 @@ def check_arg1(func: callable) -> callable
         return func(arg1, **kwargs)
         # .... wrapper function ends here ....
 
-        # now, return the wrapper to be used as a wrapper function in the decorator.
-        return arg1_checker
+    # now, return the wrapper to be used as a wrapper function in the decorator.
+    return arg1_checker
 ```
 
 ## Exercise
