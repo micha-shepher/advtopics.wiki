@@ -274,6 +274,27 @@ Go to the `account` API endpoint, http://localhost:8000/branches/
 
 ![account](https://user-images.githubusercontent.com/8578853/212100509-d75e4279-2248-422a-9063-d125ef16035b.png)
 
+## Exercise REST API
+
+1. go to the following links, explain the results and experiment with
+- json view
+- api view (press the top right blue button `GET`
+2. in the links, go to the bottom part and try to switch between 
+- json
+- html 
+3. Add a bank "Chase Manhattan", USA
+4. Add a branch "NY City" to RABO bank
+5. Add a client called "Engelbert Humperdinck"
+6. Add an account RABO, NY branch, Engelbert Humperdinck, 1000, 1000, 1000
+
+## Exercise REST API
+1. The rest API we declared does not allow deletion of items. Why is that?
+(hint: DELETE might work in the detail view)
+2. Try adding bank ("ABN", "NL", number 777)
+3. Try adding branch("ABN", "Utrecht")
+4. Try adding an account using the new branch.
+5. DELETE the ABN bank.
+6. What happened to the new account?
 
 ```
 http://localhost:8000/banks/
