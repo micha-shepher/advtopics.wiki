@@ -13,3 +13,25 @@ We will adapt the Bank model of page6 to provide a rest API framework.
 Some of the work in this chapter may seem like a lot of "magic". To understand more about the rest api framework, it is suggested to follow [Django rest tutorial](https://www.django-rest-framework.org/tutorial/quickstart/)
 
 ## Applying rest api to the bank model.
+
+### Changes to the settings.py
+
+go to the file Bank/settings.py and edit ALLOWED_HOSTS and INSTALLED_APPS:
+
+```python
+ALLOWED_HOSTS = ["*"]
+
+
+# Application definition
+
+INSTALLED_APPS = [
+    `'banks.apps.BanksConfig',`
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    `'rest_framework'`,
+]
+```
