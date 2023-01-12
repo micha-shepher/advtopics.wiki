@@ -46,3 +46,45 @@ REST_FRAMEWORK = {
 - The INSTALLED_APPS is enhanced with rest_framework and our application, `banks`.
 - The REST_FRAMEWORK dictionary describes the pagination regime of the rest api.
 
+### Changes to urls
+
+Urls, or endpoints, are http addresses assigned to views. For example, http://myserver:8080/banks can be an api endpoint that refers to the Bank maintenance page.
+
+For our example, we declare the necessary urls to work with our bank model.
+
+#### Change file Bank/urls.py
+
+Change the code in this file to include the url collection in banks.urls, add admin endpoint and authentication end point.
+
+```python from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('banks.urls')),
+    path('api-auth/', include('rest_framework.urls', namespace='rest_framework'))
+]
+```
+
+#### Change file banks/urls.py
+
+add the code to the file:
+```python from django.urls import include, path
+from rest_framework import routers
+from . import views
+
+router = routers.DefaultRouter()
+router.register(r'users', views.UserViewSet)
+router.register(r'groups', views.GroupViewSet)
+router.register(r'banks', views.BankViewSet)
+router.register(r'branches', views.BranchViewSet)
+router.register(r'clients', views.ClientViewSet)
+router.register(r'accounts', views.AccountViewSet)
+
+# Wire up our API using automatic URL routing.
+# Additionally, we include login URLs for the browsable API.
+urlpatterns = [
+    path('', include(router.urls)),
+    path('api-auth/', include('rest_framework.urls', namespace='rest_framework')),
+]
+```
