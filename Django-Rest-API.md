@@ -245,4 +245,45 @@ $ curl --user myname:mypassword http://localhost:8000/branches/4/
 ```
 
 repeat the command also for clients and accounts.
+
+3. In the browser, while the development server is running, go to the following urls:
+```
+http://localhost:8000/
+```
+Now, first login (top right corner)
+
+![login](https://user-images.githubusercontent.com/8578853/212099302-b9f25760-382f-46d0-84fa-7b428df40ff4.png)
+
+![login2](https://user-images.githubusercontent.com/8578853/212099339-0c309370-f615-49bd-bb7d-4155f0d177d6.png)
+
+Now you can perform API actions.
+Go to the `bank` API endpoint, http://localhost:8000/banks/
+![bank](https://user-images.githubusercontent.com/8578853/212099659-d20c45b7-34af-4663-ae82-5fa469a5bea0.png)
+
+On the top part you can see the result of the JSON list of banks. On the bottom part there is a POST form if you need to add a new bank.
+
+Go to the `branch` API endpoint, http://localhost:8000/branches/
+
+![branch](https://user-images.githubusercontent.com/8578853/212100065-4750ca11-d8e1-443a-b515-e603290f0944.png)
+
+Go to the `client` API endpoint, http://localhost:8000/clients/
+
+![client](https://user-images.githubusercontent.com/8578853/212100321-937bfc19-f8ce-409f-abe6-ffb9278d3558.png)
+
+Go to the `account` API endpoint, http://localhost:8000/branches/
+
+![account](https://user-images.githubusercontent.com/8578853/212100509-d75e4279-2248-422a-9063-d125ef16035b.png)
+
+
+```
+http://localhost:8000/banks/
+http://localhost:8000/banks/1/
+http://localhost:8000/branches/
+http://localhost:8000/branches/4/
+http://localhost:8000/clients/
+http://localhost:8000/clients/38/
+http://localhost:8000/accounts/
+http://localhost:8000/accounts/38/
+```
+
  
