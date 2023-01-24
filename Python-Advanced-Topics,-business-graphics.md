@@ -26,4 +26,8 @@ use the following link: [python bindings to echarts](https://pyecharts.org/#/en-
 
 ## Relevant examples
 The following examples were run on the GDP model using the GDP database obtained in the earlier chapters.
+![table](https://user-images.githubusercontent.com/8578853/214331235-260be130-e826-4276-90fc-6c9c60998292.png)
+![table](https://user-images.githubusercontent.com/8578853/214331328-cbf22aa6-c5b1-4072-86ae-e1fe2e5d8bc1.png)
+
+
 
