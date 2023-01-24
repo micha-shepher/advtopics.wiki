@@ -71,6 +71,11 @@ def pop_gdp(request, year=2010):
 
 ![table](https://user-images.githubusercontent.com/8578853/214331235-260be130-e826-4276-90fc-6c9c60998292.png)
 
+### Exercise table
+1. change the table to display only gdp per capita for a single country, but more years.
+For example: http://localhost:8000/gdptable/hungary/2002/2006 
+should display the gdp per capita of hungary for the years 2002-2006.
+
 ![barchart](https://user-images.githubusercontent.com/8578853/214331494-fb17208e-ec1e-4c4e-a610-ef0fdc0e00ce.png)
 ![scatter](https://user-images.githubusercontent.com/8578853/214331560-9156cbe4-2367-4ce3-97c8-9936f7c6212f.png)
 
