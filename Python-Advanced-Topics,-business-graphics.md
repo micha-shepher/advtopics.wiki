@@ -27,7 +27,9 @@ use the following link: [python bindings to echarts](https://pyecharts.org/#/en-
 ## Relevant examples
 The following examples were run on the GDP model using the GDP database obtained in the earlier chapters.
 ![table](https://user-images.githubusercontent.com/8578853/214331235-260be130-e826-4276-90fc-6c9c60998292.png)
-![table](https://user-images.githubusercontent.com/8578853/214331328-cbf22aa6-c5b1-4072-86ae-e1fe2e5d8bc1.png)
+
+![barchart](https://user-images.githubusercontent.com/8578853/214331494-fb17208e-ec1e-4c4e-a610-ef0fdc0e00ce.png)
+![scatter](https://user-images.githubusercontent.com/8578853/214331560-9156cbe4-2367-4ce3-97c8-9936f7c6212f.png)
 
 
 
