@@ -17,3 +17,13 @@ Python has a nice bindings library to run any echarts graph.
 The package is written in python and allows incorporation in all popular frameworks, such as django and flask.
 
 use the following link: [python bindings to echarts](https://pyecharts.org/#/en-us/web_django)
+
+## Exercise pyecharts library
+1. install pyecharts library
+   - $ pip install pyecharts
+2. run the pyecharts quick start tutorial
+3. run the pyecharts django tutorial.
+
+## Relevant examples
+The following examples were run on the GDP model using the GDP database obtained in the earlier chapters.
+
