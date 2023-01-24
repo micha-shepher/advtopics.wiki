@@ -1,0 +1,19 @@
+# Business Graphics
+
+In this chapter we include some business graphics to our GDP model.
+Business graphics allows us to visualize the data better.
+
+For this purpose we make use of the package Apache-echarts. Echarts is a package implemented in Java Script which allows sophisticated business graphics such as bar charts, line charts, pie charts, geo maps etc.
+
+## link to library
+use the following link to learn more about the package.
+[echarts](https://echarts.apache.org/en/index.html)
+
+## Exercise echarts
+Use the link to run some of the examples.
+
+## Python binding to the echarts library
+Python has a nice bindings library to run any echarts graph.
+The package is written in python and allows incorporation in all popular frameworks, such as django and flask.
+
+use the following link: [python bindings to echarts](https://pyecharts.org/#/en-us/web_django)
