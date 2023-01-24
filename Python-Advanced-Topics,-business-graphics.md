@@ -76,7 +76,37 @@ def pop_gdp(request, year=2010):
 For example: http://localhost:8000/gdptable/hungary/2002/2006 
 should display the gdp per capita of hungary for the years 2002-2006.
 
+## Bar chart
+
+
 ![barchart](https://user-images.githubusercontent.com/8578853/214331494-fb17208e-ec1e-4c4e-a610-ef0fdc0e00ce.png)
+
+```python
+
+def index(request):
+    c = (
+        Bar()
+        .add_xaxis(["ondergoed", "fleece", "cotton", "short pants", "bikini"])
+        .add_yaxis("Mega store", [5, 20, 36, 10, 75, 90])
+        .add_yaxis("Mini store", [15, 25, 16, 55, 48, 8])
+        .set_global_opts(title_opts=opts.TitleOpts(title="Bar-title", subtitle="I like icecream"))
+    )
+    return HttpResponse(c.render_embed())
+
+
+```
+
+### Exercise barchart
+1. Create a barchart for the 10 most populated countries in the world.
+   - Obtain the data from the GDP database like that:
+       - population = Gdp.objects.filter(indicator__desc='Population').order_by('value')[:10]
+   - Put the country name on the X axis
+   - Put the population values on the Y axis
+2. Create a barchart for the 10 most populated countries 
+   - One variable is the GDP
+   - Second variable is the GDP per capita
+   - display both bar graphs next to each other. Scale the Y scale logically, so that both graphs would be equally tall.
+
 ![scatter](https://user-images.githubusercontent.com/8578853/214331560-9156cbe4-2367-4ce3-97c8-9936f7c6212f.png)
 
 
